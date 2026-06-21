@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.omx/
+.claude/
+*.pyc
+data/*.db
+tmp/
+.env*
+!.env.example

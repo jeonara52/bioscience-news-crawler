@@ -1,0 +1,24 @@
+[project]
+name = "bioscience-news-crawler"
+version = "0.1.0"
+description = "Local bioscience news and biomedical metadata archive with Korean UI and Hermes SQLite view."
+requires-python = ">=3.12"
+dependencies = [
+  "Flask>=3.0,<4",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8,<9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bioscience_news_crawler"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ row.display_title }} - 바이오사이언스 뉴스 아카이브</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <a class="back-link" href="{{ url_for('index') }}">검색으로 돌아가기</a>
+        <h1>{{ row.display_title }}</h1>
+        <p>{{ row.source_name }} · {{ row.news_at|kdate }}</p>
+      </div>
+    </header>
+
+    <main>
+      <article class="detail">
+        {% if row.summary_ko %}
+          <section class="content-section korean-summary">
+            <h2>원문 전체 번역</h2>
+            <h3>제목 번역</h3>
+            <p>{{ row.title_ko or row.title }}</p>
+            <h3>초록/본문 번역</h3>
+            <p class="lead">{{ row.summary_ko }}</p>
+          </section>
+        {% endif %}
+
+        <section class="content-section original-content">
+          <h2>영어 원문</h2>
+          <h3>원문 제목</h3>
+          <p>{{ row.title }}</p>
+          {% if row.summary %}
+            <h3>원문 초록/본문</h3>
+            <p>{{ row.summary }}</p>
+          {% endif %}
+        </section>
+
+        <section class="content-section">
+          <h2>출처 정보</h2>
+          <dl class="metadata-list">
+            <div><dt>출처</dt><dd>{{ row.source_name }}</dd></div>
+            <div><dt>뉴스 날짜</dt><dd>{{ row.news_at|kdate }}</dd></div>
+            {% if row.updated_at %}<div><dt>갱신일</dt><dd>{{ row.updated_at|kdate }}</dd></div>{% endif %}
+            {% if row.doi %}<div><dt>DOI</dt><dd>{{ row.doi }}</dd></div>{% endif %}
+            {% if row.pmid %}<div><dt>PMID</dt><dd>{{ row.pmid }}</dd></div>{% endif %}
+            {% if row.pmcid %}<div><dt>PMCID</dt><dd>{{ row.pmcid }}</dd></div>{% endif %}
+            {% if row.nct_id %}<div><dt>NCT</dt><dd>{{ row.nct_id }}</dd></div>{% endif %}
+          </dl>
+        </section>
+
+        {% if row.canonical_url %}
+          <a class="source-button" href="{{ row.canonical_url }}" target="_blank" rel="noreferrer">원문 열기</a>
+        {% endif %}
+      </article>
+    </main>
+  </body>
+</html>
